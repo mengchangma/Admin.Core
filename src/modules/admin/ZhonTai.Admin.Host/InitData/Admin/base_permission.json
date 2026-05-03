@@ -1944,6 +1944,130 @@
             "modifiedUserName": "admin",
             "modifiedUserRealName": "管理员",
             "modifiedTime": "2024-01-31T18:09:02"
+          },
+          {
+            "id": 700000000000101,
+            "platform": null,
+            "parentId": 161227168636997,
+            "label": "加密狗管理",
+            "code": "dongle",
+            "type": 1,
+            "path": "/admin/dongle",
+            "redirect": "",
+            "icon": "ele-Key",
+            "hidden": false,
+            "opened": true,
+            "newWindow": false,
+            "external": false,
+            "isKeepAlive": true,
+            "isAffix": false,
+            "link": null,
+            "isIframe": false,
+            "isSystem": false,
+            "sort": 7,
+            "description": "",
+            "enabled": true,
+            "childs": [
+              {
+                "id": 700000000000102,
+                "parentId": 700000000000101,
+                "label": "加密狗查询",
+                "code": "api:admin:dongle:get-page",
+                "type": 2,
+                "enabled": true,
+                "sort": 1
+              },
+              {
+                "id": 700000000000103,
+                "parentId": 700000000000101,
+                "label": "加密狗详情",
+                "code": "api:admin:dongle:get",
+                "type": 2,
+                "enabled": true,
+                "sort": 2
+              },
+              {
+                "id": 700000000000104,
+                "parentId": 700000000000101,
+                "label": "加密狗新增",
+                "code": "api:admin:dongle:add",
+                "type": 2,
+                "enabled": true,
+                "sort": 3
+              },
+              {
+                "id": 700000000000105,
+                "parentId": 700000000000101,
+                "label": "加密狗修改",
+                "code": "api:admin:dongle:update",
+                "type": 2,
+                "enabled": true,
+                "sort": 4
+              },
+              {
+                "id": 700000000000106,
+                "parentId": 700000000000101,
+                "label": "加密狗删除",
+                "code": "api:admin:dongle:soft-delete",
+                "type": 2,
+                "enabled": true,
+                "sort": 5
+              },
+              {
+                "id": 700000000000107,
+                "parentId": 700000000000101,
+                "label": "加密狗批量删除",
+                "code": "api:admin:dongle:batch-soft-delete",
+                "type": 2,
+                "enabled": true,
+                "sort": 6
+              },
+              {
+                "id": 700000000000108,
+                "parentId": 700000000000101,
+                "label": "加密狗启用",
+                "code": "api:admin:dongle:set-enable",
+                "type": 2,
+                "enabled": true,
+                "sort": 7
+              },
+              {
+                "id": 700000000000109,
+                "parentId": 700000000000101,
+                "label": "用户授权查询",
+                "code": "api:admin:dongle:user-dongle-page",
+                "type": 2,
+                "enabled": true,
+                "sort": 8
+              },
+              {
+                "id": 700000000000110,
+                "parentId": 700000000000101,
+                "label": "添加用户授权",
+                "code": "api:admin:dongle:add-user-dongle",
+                "type": 2,
+                "enabled": true,
+                "sort": 9
+              },
+              {
+                "id": 700000000000111,
+                "parentId": 700000000000101,
+                "label": "删除用户授权",
+                "code": "api:admin:dongle:delete-user-dongle",
+                "type": 2,
+                "enabled": true,
+                "sort": 10
+              },
+              {
+                "id": 700000000000112,
+                "parentId": 700000000000101,
+                "label": "验证加密狗",
+                "code": "api:admin:dongle:verify-dongle",
+                "type": 2,
+                "enabled": true,
+                "sort": 11
+              }
+            ]
           }
         ],
         "isDeleted": false,

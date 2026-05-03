@@ -286,6 +286,28 @@
             "modifiedUserName": "admin",
             "modifiedUserRealName": "管理员",
             "modifiedTime": "2025-03-18T15:09:01"
+          },
+          {
+            "id": 700000000000001,
+            "platform": null,
+            "parentId": 161227168432197,
+            "name": "admin/dongle",
+            "label": "加密狗管理",
+            "path": "admin/dongle/index",
+            "description": "",
+            "cache": true,
+            "sort": 12,
+            "enabled": true,
+            "childs": null,
+            "isDeleted": false,
+            "createdUserId": 161223411986501,
+            "createdUserName": "admin",
+            "createdUserRealName": "管理员",
+            "createdTime": "2026-05-03T20:00:00",
+            "modifiedUserId": null,
+            "modifiedUserName": null,
+            "modifiedUserRealName": null,
+            "modifiedTime": null
           }
         ],
         "isDeleted": false,
