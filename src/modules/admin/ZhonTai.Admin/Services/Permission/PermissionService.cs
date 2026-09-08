@@ -158,6 +158,41 @@ public class PermissionService : BaseService, IPermissionService, IDynamicApi
     }
 
     /// <summary>
+    /// 查询简单权限列表
+    /// </summary>
+    /// <param name="input"></param>
+    /// <returns></returns>
+    [HttpPost]
+    public async Task<List<PermissionGetSimpleListOutput>> GetSimpleListAsync(PermissionGetSimpleListInput input)
+    {
+        var platform = input?.Platform?.Trim();
+
+        var select = _permissionRep.Select;
+        if (platform.NotNull())
+        {
+            Expression<Func<PermissionEntity, bool>> where = null;
+            where = where.And(a => a.Platform == platform);
+            if (platform.ToLower() == AdminConsts.WebName)
+            {
+                where = where.Or(a => string.IsNullOrEmpty(a.Platform));
+            }
+            select = select.Where(where);
+        }
+        else
+        {
+            select = select.Where(a => string.IsNullOrEmpty(a.Platform));
+        }
+
+        var data = await select
+            .WhereIf(input?.Type != null && input.Type == PermissionType.Group, a => a.Type == input.Type)
+            .WhereIf(input?.Type != null && input.Type != PermissionType.Group, a => a.Type == input.Type || a.Type == PermissionType.Group)
+            .OrderBy(a => new { a.ParentId, a.Sort })
+            .ToListAsync<PermissionGetSimpleListOutput>();
+
+        return data;
+    }
+
+    /// <summary>
     /// 查询授权权限列表
     /// </summary>
     /// <param name="platform"></param>
@@ -248,7 +283,7 @@ public class PermissionService : BaseService, IPermissionService, IDynamicApi
 
         if (entity.Sort == 0)
         {
-            var sort = await _permissionRep.Select.Where(a => a.ParentId == input.ParentId).MaxAsync(a => a.Sort);
+            var sort = await _permissionRep.Select.Where(a => a.Platform == input.Platform && a.ParentId == input.ParentId).MaxAsync(a => a.Sort);
             entity.Sort = sort + 1;
         }
 
@@ -272,7 +307,7 @@ public class PermissionService : BaseService, IPermissionService, IDynamicApi
         entity.Type = PermissionType.Menu;
         if (entity.Sort == 0)
         {
-            var sort = await _permissionRep.Select.Where(a => a.ParentId == input.ParentId).MaxAsync(a => a.Sort);
+            var sort = await _permissionRep.Select.Where(a => a.Platform == input.Platform && a.ParentId == input.ParentId).MaxAsync(a => a.Sort);
             entity.Sort = sort + 1;
         }
         await _permissionRep.InsertAsync(entity);
@@ -307,7 +342,7 @@ public class PermissionService : BaseService, IPermissionService, IDynamicApi
         entity.Type = PermissionType.Dot;
         if (entity.Sort == 0)
         {
-            var sort = await _permissionRep.Select.Where(a => a.ParentId == input.ParentId).MaxAsync(a => a.Sort);
+            var sort = await _permissionRep.Select.Where(a => a.Platform == input.Platform && a.ParentId == input.ParentId).MaxAsync(a => a.Sort);
             entity.Sort = sort + 1;
         }
         await _permissionRep.InsertAsync(entity);

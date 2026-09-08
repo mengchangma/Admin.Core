@@ -1,7 +1,6 @@
 ﻿using ZhonTai.Admin.Core.Entities;
 using FreeSql.DataAnnotations;
 using ZhonTai.Admin.Core.Attributes;
-using ZhonTai.Admin.Domain.Dict;
 
 namespace ZhonTai.Admin.Domain.DictType;
 
@@ -21,7 +20,7 @@ public class DictTypeEntity : EntityBase, IChilds<DictTypeEntity>
     /// 上级分类
     /// </summary>
     [NotGen]
-    public DictEntity Parent { get; set; }
+    public DictTypeEntity Parent { get; set; }
 
     /// <summary>
     /// 子级列表

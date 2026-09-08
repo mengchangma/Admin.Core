@@ -14,6 +14,8 @@
     ////#endif
     //枚举列表程序集名称
     "EnumListAssemblyNames": [ "MyApp.Api", "MyApp.Api.Contracts" ],
+    //是否启用枚举列表接口
+    "EnableEnumListApi": false,
     //租户
     "tenant": true,
     //分布式事务唯一标识app，为空则不生成分布式事务表
@@ -56,16 +58,20 @@
         {
           "name": "MyApp",
           "code": "__app_code",
-          "version": "v10.0.2",
-          "description": "MyApp"
+          "version": "v10.1.0",
+          "description": "MyApp",
+          //自动同步接口到数据库
+          "autoSyncToDb": false
         }
         ////#if (IsSys)
         ,
         {
           "name": "中台Admin",
           "code": "admin",
-          "version": "v10.0.2",
-          "description": "权限管理"
+          "version": "v10.1.0",
+          "description": "权限管理",
+          //自动同步接口到数据库
+          "autoSyncToDb": false
         }
         ////#endif
       ]
@@ -98,8 +104,6 @@
       // 记录日志方式 Grpc | Cap
       "method": "Grpc"
     },
-    //限流
-    "rateLimit": false,
     //验证码
     "varifyCode": {
       //启用
@@ -171,9 +175,9 @@
       //默认语言
       "DefaultLang": "zh-CN",
       //语言列表
-      "Langs": [ "zh-CN", "en" ],
+      "Langs": [ "zh-CN", "zh-TW", "en" ],
       //语言请求解析列表
-      "RequestCultureProviders": [] //["QueryString","Cookie","AcceptLanguageHeader"]
+      "RequestCultureProviders": [ "AcceptLanguageHeader" ] //["QueryString","Cookie","AcceptLanguageHeader"]
     }
   }
 }

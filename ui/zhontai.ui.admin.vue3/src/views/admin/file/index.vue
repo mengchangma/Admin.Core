@@ -28,6 +28,7 @@
                 :hide-on-click-modal="true"
                 fit="scale-down"
                 preview-teleported
+                :scale="0.6"
                 style="width: 80px; height: 80px"
               />
               <div class="ml10 my-flex-fill my-flex-y-center">
@@ -89,7 +90,6 @@
 </template>
 
 <script lang="ts" setup name="admin/file">
-import { ref, reactive, onMounted, onBeforeMount, defineAsyncComponent, computed, getCurrentInstance } from 'vue'
 import { PageInputFileGetPageInput, FileGetPageOutput } from '/@/api/admin/data-contracts'
 import { FileApi } from '/@/api/admin/File'
 import dayjs from 'dayjs'
@@ -139,7 +139,7 @@ onMounted(() => {
   })
 })
 
-onBeforeMount(() => {
+onBeforeUnmount(() => {
   eventBus.off('refreshFile')
 })
 

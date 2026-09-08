@@ -45,14 +45,14 @@
       "routePrefix": "doc/admin/swagger",
       //地址
       "url": "http://localhost:18010",
-      //自动同步文档到数据库
-      "enableAutoSync": false,
       "projects": [
         {
           "name": "中台Admin权限管理",
           "code": "admin",
-          "version": "v10.0.2",
-          "description": ""
+          "version": "v10.1.0",
+          "description": "",
+          //自动同步接口到数据库
+          "autoSyncToDb": false
         }
       ]
     },
@@ -133,14 +133,14 @@
     },
     //语言配置
     "Lang": {
-      //启用Json配置
+      //启用
       "EnableJson": true,
       //默认语言
       "DefaultLang": "zh-CN",
       //语言列表
-      "Langs": [ "zh-CN", "en" ],
+      "Langs": [ "zh-CN", "zh-TW", "en" ],
       //语言请求解析列表
-      "RequestCultureProviders": [] //["QueryString","Cookie","AcceptLanguageHeader"]
+      "RequestCultureProviders": [ "AcceptLanguageHeader" ] //["QueryString","Cookie","AcceptLanguageHeader"]
     },
     //IP地址定位
     "IP2Region": {
@@ -148,6 +148,13 @@
       "Enable": true,
       //绝对数据库路径，为空则默认使用网站根目录/ip2region.xdb
       "DbPath": ""
+    }, 
+    //单点登录（一次性Ticket授权码方案）
+    "Sso": {
+      //票据有效期（分钟）
+      "TicketExpireMinutes": 5,
+      //校验请求时间戳允许的误差（秒），用于防止包重放
+      "TimestampExpireSeconds": 300
     }
   }
 }

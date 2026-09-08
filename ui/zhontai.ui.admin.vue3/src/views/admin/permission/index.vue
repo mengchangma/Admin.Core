@@ -123,23 +123,11 @@
       </el-table>
     </el-card>
 
-    <permission-group-form
-      ref="permissionGroupFormRef"
-      :title="state.permissionFormTitle"
-      :permission-tree-data="state.formPermissionGroupTreeData"
-    ></permission-group-form>
+    <permission-group-form ref="permissionGroupFormRef" :title="state.permissionFormTitle"></permission-group-form>
 
-    <permission-menu-form
-      ref="permissionMenuFormRef"
-      :title="state.permissionFormTitle"
-      :permission-tree-data="state.formPermissionGroupTreeData"
-    ></permission-menu-form>
+    <permission-menu-form ref="permissionMenuFormRef" :title="state.permissionFormTitle"></permission-menu-form>
 
-    <permission-dot-form
-      ref="permissionDotFormRef"
-      :title="state.permissionFormTitle"
-      :permission-tree-data="state.formPermissionMenuTreeData"
-    ></permission-dot-form>
+    <permission-dot-form ref="permissionDotFormRef" :title="state.permissionFormTitle"></permission-dot-form>
   </my-layout>
 </template>
 
@@ -185,8 +173,6 @@ const state = reactive({
     name: '',
   } as PermissionGetListInput,
   permissionTreeData: [] as Array<PermissionGetListOutput>,
-  formPermissionGroupTreeData: [] as Array<PermissionGetListOutput>,
-  formPermissionMenuTreeData: [] as Array<PermissionGetListOutput>,
   expandRowKeys: [] as string[],
   dictData: {
     [DictType.PlatForm.name]: [] as DictGetListOutput[] | null,
@@ -196,16 +182,13 @@ const state = reactive({
 onMounted(async () => {
   await getDictList()
   await onQuery()
-  state.expandRowKeys = treeToList(cloneDeep(state.permissionTreeData))
-    .filter((a: PermissionGetListOutput) => a.opened === true)
-    .map((a: PermissionGetListOutput) => a.id + '') as string[]
   eventBus.off('refreshPermission')
   eventBus.on('refreshPermission', async () => {
     onQuery()
   })
 })
 
-onBeforeMount(() => {
+onBeforeUnmount(() => {
   eventBus.off('refreshPermission')
 })
 
@@ -227,17 +210,20 @@ const onQuery = async () => {
     })
   if (res && res.data && res.data.length > 0) {
     const label = state.filter.label || ''
-    state.permissionTreeData = filterTree(listToTree(cloneDeep(res.data)), '', {
-      filterWhere: (item: any, keyword: string) => {
-        return item.label?.toLocaleLowerCase().indexOf(label) > -1 || item.path?.toLocaleLowerCase().indexOf(label) > -1
-      },
-    })
-    state.formPermissionGroupTreeData = listToTree(cloneDeep(res.data).filter((a: any) => a.type === 1))
-    state.formPermissionMenuTreeData = listToTree(cloneDeep(res.data).filter((a: any) => a.type === 1 || a.type === 2))
+    state.permissionTreeData = markRaw(
+      filterTree(listToTree(cloneDeep(res.data)), '', {
+        filterWhere: (item: any, keyword: string) => {
+          return item.label?.toLocaleLowerCase().indexOf(label) > -1 || item.path?.toLocaleLowerCase().indexOf(label) > -1
+        },
+      })
+    )
+
+    state.expandRowKeys = res.data
+      .filter((a: PermissionGetListOutput) => a.opened === true)
+      .map((a: PermissionGetListOutput) => a.id + '') as string[]
   } else {
     state.permissionTreeData = []
-    state.formPermissionGroupTreeData = []
-    state.formPermissionMenuTreeData = []
+    state.expandRowKeys = []
   }
   state.loading = false
 }
@@ -251,7 +237,7 @@ const onAdd = (row: PermissionGetListOutput) => {
         platform: state.filter.platform,
         enabled: true,
         opened: true,
-        icon: 'ele-Memo',
+        icon: '',
         parentId: row.parentId,
       })
       break
@@ -262,7 +248,7 @@ const onAdd = (row: PermissionGetListOutput) => {
         platform: state.filter.platform,
         enabled: true,
         isKeepAlive: true,
-        icon: 'ele-Memo',
+        icon: '',
         parentId: row.parentId,
       })
       break
@@ -297,6 +283,7 @@ const onEdit = (row: PermissionGetListOutput) => {
 }
 
 const onCopy = (row: PermissionGetListOutput) => {
+  row.platform = state.filter.platform
   switch (row.type) {
     case 1:
       state.permissionFormTitle = t('新增分组')

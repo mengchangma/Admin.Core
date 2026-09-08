@@ -13,6 +13,7 @@
 import axios, { AxiosInstance, AxiosRequestConfig, HeadersDefaults, RawAxiosRequestHeaders, ResponseType } from 'axios'
 import { ElLoading, ElMessage, LoadingOptions } from 'element-plus'
 import { AuthApi } from '/@/api/admin/Auth'
+import { lang, t } from '/@/i18n'
 import { useUserInfo } from '/@/stores/userInfo'
 
 export type QueryParamsType = Record<string | number, any>
@@ -189,8 +190,13 @@ export class HttpClient<SecurityDataType = unknown> {
           break
       }
     }
+
     if (error.message.includes('timeout')) message = '请求超时'
     if (error.message.includes('Network')) message = window.navigator.onLine ? '服务端异常' : '您已断网'
+
+    if (error.response && error.response.data && error.response.data.msg) {
+      message = error.response.data.msg
+    }
 
     if (message) {
       ElMessage.error({ message, grouping: true })
@@ -279,6 +285,8 @@ export class HttpClient<SecurityDataType = unknown> {
     // 请求拦截
     this.instance.interceptors.request.use(
       (config) => {
+        config.headers['accept-language'] = lang.value
+
         this.removePending(config)
         cancelRepeatRequest && this.addPending(config)
 
@@ -367,11 +375,11 @@ export class HttpClient<SecurityDataType = unknown> {
         const data = res.data
         if (data.success) {
           if (showSuccessMessage) {
-            ElMessage.success({ message: data.msg ? data.msg : '操作成功', grouping: true })
+            ElMessage.success({ message: data.msg ? data.msg : t('操作成功'), grouping: true })
           }
         } else {
           if (showErrorMessage) {
-            ElMessage.error({ message: data.msg ? data.msg : '操作失败', grouping: true })
+            ElMessage.error({ message: data.msg ? data.msg : t('操作失败'), grouping: true })
           }
         }
 

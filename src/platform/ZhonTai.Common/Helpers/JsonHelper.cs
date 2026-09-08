@@ -43,10 +43,14 @@ public class JsonHelper
             //自定义转换器
             Converters =
             {
-                //new StringNumberConverter(),
-                new DateTimeConverter(),
+                // 字符串转换器，允许非字符串值（数字、布尔等）反序列化为字符串属性
+                new StringConverter(),
+                // 可空字符串转换器，允许非字符串值（数字、布尔等）反序列化为可空字符串属性
+                new StringNullableConverter(),
                 // 日期时间转换器
-                new NullableDateTimeConverter(),
+                new DateTimeConverter(),
+                // 可空日期时间转换器
+                new DateTimeNullableConverter(),
                 // 弹性枚举转换器，支持字符串和数字两种方式
                 new FlexibleEnumConverter(),
             },

@@ -10,13 +10,13 @@
  * ---------------------------------------------------------------
  */
 
-import { AxiosResponse } from 'axios'
 import {
   PermissionAddDotInput,
   PermissionAddGroupInput,
   PermissionAddMenuInput,
   PermissionAssignInput,
   PermissionGetListInput,
+  PermissionGetSimpleListInput,
   PermissionUpdateDotInput,
   PermissionUpdateGroupInput,
   PermissionUpdateMenuInput,
@@ -24,6 +24,8 @@ import {
   ResultOutputListInt64,
   ResultOutputListPermissionGetListOutput,
   ResultOutputListPermissionGetPermissionListOutput,
+  ResultOutputListPermissionGetSimpleListOutput,
+  ResultOutputObject,
   ResultOutputPermissionGetDotOutput,
   ResultOutputPermissionGetGroupOutput,
   ResultOutputPermissionGetMenuOutput,
@@ -115,6 +117,25 @@ export class PermissionApi<SecurityDataType = unknown> extends HttpClient<Securi
   getList = (data: PermissionGetListInput, params: RequestParams = {}) =>
     this.request<ResultOutputListPermissionGetListOutput, any>({
       path: `/api/admin/permission/get-list`,
+      method: 'POST',
+      body: data,
+      secure: true,
+      type: ContentType.Json,
+      format: 'json',
+      ...params,
+    })
+  /**
+   * No description
+   *
+   * @tags permission
+   * @name GetSimpleList
+   * @summary 查询简单权限列表
+   * @request POST:/api/admin/permission/get-simple-list
+   * @secure
+   */
+  getSimpleList = (data: PermissionGetSimpleListInput, params: RequestParams = {}) =>
+    this.request<ResultOutputListPermissionGetSimpleListOutput, any>({
+      path: `/api/admin/permission/get-simple-list`,
       method: 'POST',
       body: data,
       secure: true,
@@ -239,12 +260,13 @@ export class PermissionApi<SecurityDataType = unknown> extends HttpClient<Securi
    * @secure
    */
   updateGroup = (data: PermissionUpdateGroupInput, params: RequestParams = {}) =>
-    this.request<AxiosResponse, any>({
+    this.request<ResultOutputObject, any>({
       path: `/api/admin/permission/update-group`,
       method: 'PUT',
       body: data,
       secure: true,
       type: ContentType.Json,
+      format: 'json',
       ...params,
     })
   /**
@@ -257,12 +279,13 @@ export class PermissionApi<SecurityDataType = unknown> extends HttpClient<Securi
    * @secure
    */
   updateMenu = (data: PermissionUpdateMenuInput, params: RequestParams = {}) =>
-    this.request<AxiosResponse, any>({
+    this.request<ResultOutputObject, any>({
       path: `/api/admin/permission/update-menu`,
       method: 'PUT',
       body: data,
       secure: true,
       type: ContentType.Json,
+      format: 'json',
       ...params,
     })
   /**
@@ -275,12 +298,13 @@ export class PermissionApi<SecurityDataType = unknown> extends HttpClient<Securi
    * @secure
    */
   updateDot = (data: PermissionUpdateDotInput, params: RequestParams = {}) =>
-    this.request<AxiosResponse, any>({
+    this.request<ResultOutputObject, any>({
       path: `/api/admin/permission/update-dot`,
       method: 'PUT',
       body: data,
       secure: true,
       type: ContentType.Json,
+      format: 'json',
       ...params,
     })
   /**
@@ -299,11 +323,12 @@ export class PermissionApi<SecurityDataType = unknown> extends HttpClient<Securi
     },
     params: RequestParams = {}
   ) =>
-    this.request<AxiosResponse, any>({
+    this.request<ResultOutputObject, any>({
       path: `/api/admin/permission/delete`,
       method: 'DELETE',
       query: query,
       secure: true,
+      format: 'json',
       ...params,
     })
   /**
@@ -322,11 +347,12 @@ export class PermissionApi<SecurityDataType = unknown> extends HttpClient<Securi
     },
     params: RequestParams = {}
   ) =>
-    this.request<AxiosResponse, any>({
+    this.request<ResultOutputObject, any>({
       path: `/api/admin/permission/soft-delete`,
       method: 'DELETE',
       query: query,
       secure: true,
+      format: 'json',
       ...params,
     })
   /**
@@ -339,12 +365,13 @@ export class PermissionApi<SecurityDataType = unknown> extends HttpClient<Securi
    * @secure
    */
   assign = (data: PermissionAssignInput, params: RequestParams = {}) =>
-    this.request<AxiosResponse, any>({
+    this.request<ResultOutputObject, any>({
       path: `/api/admin/permission/assign`,
       method: 'POST',
       body: data,
       secure: true,
       type: ContentType.Json,
+      format: 'json',
       ...params,
     })
 }

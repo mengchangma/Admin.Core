@@ -51,7 +51,7 @@ namespace ZhonTai.Admin.Services.Auth;
 /// 认证授权服务
 /// </summary>
 [DynamicApi(Area = AdminConsts.AreaName)]
-public class AuthService : BaseService, IAuthService, IDynamicApi
+public partial class AuthService : BaseService, IAuthService, IDynamicApi
 {
     private readonly UserHelper _userHelper;
     private readonly AdminLocalizer _adminLocalizer;
@@ -181,7 +181,7 @@ public class AuthService : BaseService, IAuthService, IDynamicApi
         var locationInfo = new LocationInfo();
         if (_appConfig.Value.IP2Region.Enable)
         {
-            if(IPHelper.IsIP(ip))
+            if (IPHelper.IsIP(ip))
             {
                 var region = AppInfo.GetRequiredService<ISearcher>().Search(ip);
                 locationInfo = LocationInfo.Parse(region);
@@ -255,7 +255,7 @@ public class AuthService : BaseService, IAuthService, IDynamicApi
 
         var token = _userToken.Create([.. claims]);
 
-       return token;
+        return token;
     }
 
     /// <summary>
@@ -304,7 +304,7 @@ public class AuthService : BaseService, IAuthService, IDynamicApi
         string ivHexString = BitConverter.ToString(ivBytes);
         var iv = ivHexString.Replace("-", "").ToLower();
         //输出
-        var passwordKeyOutput= new AuthGetPasswordEncryptKeyOutput { Key = guid, EncryptKey = encryptKey, Iv = iv };
+        var passwordKeyOutput = new AuthGetPasswordEncryptKeyOutput { Key = guid, EncryptKey = encryptKey, Iv = iv };
         //写缓存
         await Cache.SetAsync(key, passwordKeyOutput, TimeSpan.FromMinutes(5));
         return passwordKeyOutput;
@@ -327,11 +327,13 @@ public class AuthService : BaseService, IAuthService, IDynamicApi
 
         var profile = await userRep
         .Where(u => u.Id == User.Id)
-        .FirstAsync(u => new AuthUserProfileOutput 
+        .FirstAsync(u => new AuthUserProfileOutput
         {
             DeptName = u.Org.Name,
             CorpName = u.Tenant.Org.Name,
-            Position = u.Staff.Position
+            Position = u.Staff.Position,
+            Sex = u.Staff.Sex,
+            WorkWeChatCard = u.Staff.WorkWeChatCard,
         });
 
         var mobile = profile.Mobile?.ToString();
@@ -347,8 +349,11 @@ public class AuthService : BaseService, IAuthService, IDynamicApi
             number = userId.Length >= 4 ? userId.Substring(userId.Length - 4) : userId;
         }
 
+        profile.Mobile = DataMaskHelper.PhoneMask(profile.Mobile);
+        profile.Email = DataMaskHelper.EmailMask(profile.Email);
+
         profile.WatermarkText = $"{profile.Name}@{profile.CorpName} {number}";
-            
+
         return profile;
     }
 
@@ -675,7 +680,7 @@ public class AuthService : BaseService, IAuthService, IDynamicApi
             var valid = user?.Id > 0;
             if (!valid)
             {
-                throw ResultOutput.Exception(_adminLocalizer["账号不存在"]);
+                throw ResultOutput.Exception(_adminLocalizer["账号或密码错误"]);
             }
 
             if (valid)
@@ -718,8 +723,8 @@ public class AuthService : BaseService, IAuthService, IDynamicApi
                     throw ResultOutput.Exception(_adminLocalizer["企业已停用，禁止登录"]);
                 }
                 authLoginOutput.Tenant = tenant;
-            } 
-            
+            }
+
             var tokenInfo = GetTokenInfo(authLoginOutput);
             #endregion
 
@@ -801,7 +806,7 @@ public class AuthService : BaseService, IAuthService, IDynamicApi
             var user = await userRep.Select.Where(a => a.Mobile == input.Mobile).ToOneAsync();
             if (!(user?.Id > 0))
             {
-                throw ResultOutput.Exception(_adminLocalizer["账号不存在"]);
+                throw ResultOutput.Exception(_adminLocalizer["账号或密码错误"]);
             }
 
             if (!user.Enabled)
@@ -911,7 +916,7 @@ public class AuthService : BaseService, IAuthService, IDynamicApi
             var user = await userRep.Select.Where(a => a.Email == input.Email).ToOneAsync();
             if (!(user?.Id > 0))
             {
-                throw ResultOutput.Exception(_adminLocalizer["账号不存在"]);
+                throw ResultOutput.Exception(_adminLocalizer["账号或密码错误"]);
             }
 
             if (!user.Enabled)
@@ -1015,9 +1020,9 @@ public class AuthService : BaseService, IAuthService, IDynamicApi
 
         UserEntity user = await userRep.Select.Where(a => a.Email == input.Email).ToOneAsync();
 
-        if (user == null) 
+        if (user == null)
         {
-            throw ResultOutput.Exception(_adminLocalizer["账号不存在"]);
+            throw ResultOutput.Exception(_adminLocalizer["账号或密码错误"]);
         }
 
         if (user.PasswordEncryptType == PasswordEncryptType.PasswordHasher)
@@ -1083,7 +1088,7 @@ public class AuthService : BaseService, IAuthService, IDynamicApi
 
         if (user == null)
         {
-            throw ResultOutput.Exception(_adminLocalizer["账号不存在"]);
+            throw ResultOutput.Exception(_adminLocalizer["账号或密码错误"]);
         }
 
         if (user.PasswordEncryptType == PasswordEncryptType.PasswordHasher)
@@ -1239,9 +1244,9 @@ public class AuthService : BaseService, IAuthService, IDynamicApi
         }
 
         var user = await _userService.GetLoginUserAsync(userId.ToLong());
-        if(!(user?.Id > 0))
+        if (!(user?.Id > 0))
         {
-            throw ResultOutput.Exception(_adminLocalizer["账号不存在"]);
+            throw ResultOutput.Exception(_adminLocalizer["账号或密码错误"]);
         }
         if (!user.Enabled)
         {

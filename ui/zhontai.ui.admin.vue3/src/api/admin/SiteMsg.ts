@@ -10,10 +10,11 @@
  * ---------------------------------------------------------------
  */
 
-import { AxiosResponse } from 'axios'
 import {
   PageInputSiteMsgGetPageInput,
   ResultOutputBoolean,
+  ResultOutputInt64,
+  ResultOutputObject,
   ResultOutputPageOutputSiteMsgGetPageOutput,
   ResultOutputSiteMsgGetContentOutput,
 } from './data-contracts'
@@ -67,6 +68,23 @@ export class SiteMsgApi<SecurityDataType = unknown> extends HttpClient<SecurityD
    * No description
    *
    * @tags site-msg
+   * @name GetUnreadCount
+   * @summary 获得未读数量
+   * @request GET:/api/admin/site-msg/get-unread-count
+   * @secure
+   */
+  getUnreadCount = (params: RequestParams = {}) =>
+    this.request<ResultOutputInt64, any>({
+      path: `/api/admin/site-msg/get-unread-count`,
+      method: 'GET',
+      secure: true,
+      format: 'json',
+      ...params,
+    })
+  /**
+   * No description
+   *
+   * @tags site-msg
    * @name IsUnread
    * @summary 是否未读
    * @request GET:/api/admin/site-msg/is-unread
@@ -90,10 +108,11 @@ export class SiteMsgApi<SecurityDataType = unknown> extends HttpClient<SecurityD
    * @secure
    */
   setAllRead = (params: RequestParams = {}) =>
-    this.request<AxiosResponse, any>({
+    this.request<ResultOutputObject, any>({
       path: `/api/admin/site-msg/set-all-read`,
       method: 'POST',
       secure: true,
+      format: 'json',
       ...params,
     })
   /**
@@ -112,11 +131,12 @@ export class SiteMsgApi<SecurityDataType = unknown> extends HttpClient<SecurityD
     },
     params: RequestParams = {}
   ) =>
-    this.request<AxiosResponse, any>({
+    this.request<ResultOutputObject, any>({
       path: `/api/admin/site-msg/set-read`,
       method: 'POST',
       query: query,
       secure: true,
+      format: 'json',
       ...params,
     })
   /**
@@ -129,12 +149,13 @@ export class SiteMsgApi<SecurityDataType = unknown> extends HttpClient<SecurityD
    * @secure
    */
   batchSetRead = (data: number[], params: RequestParams = {}) =>
-    this.request<AxiosResponse, any>({
+    this.request<ResultOutputObject, any>({
       path: `/api/admin/site-msg/batch-set-read`,
       method: 'POST',
       body: data,
       secure: true,
       type: ContentType.Json,
+      format: 'json',
       ...params,
     })
   /**
@@ -153,11 +174,12 @@ export class SiteMsgApi<SecurityDataType = unknown> extends HttpClient<SecurityD
     },
     params: RequestParams = {}
   ) =>
-    this.request<AxiosResponse, any>({
+    this.request<ResultOutputObject, any>({
       path: `/api/admin/site-msg/soft-delete`,
       method: 'DELETE',
       query: query,
       secure: true,
+      format: 'json',
       ...params,
     })
   /**
@@ -170,12 +192,13 @@ export class SiteMsgApi<SecurityDataType = unknown> extends HttpClient<SecurityD
    * @secure
    */
   batchSoftDelete = (data: number[], params: RequestParams = {}) =>
-    this.request<AxiosResponse, any>({
+    this.request<ResultOutputObject, any>({
       path: `/api/admin/site-msg/batch-soft-delete`,
       method: 'POST',
       body: data,
       secure: true,
       type: ContentType.Json,
+      format: 'json',
       ...params,
     })
 }
